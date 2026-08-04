@@ -1,0 +1,22 @@
+body {
+	font-feature-settings: "ss01";
+	font-family: "Kook", system-ui, sans-serif;
+	font-weight: 500;
+    overflow-x: hidden !important;
+}
+
+.chart,
+.chart * {
+    font-family: "Kook" !important;
+    font-feature-settings: "Kook";
+    font-variant-numeric: "Kook";
+}
+
+.bar {
+    direction: rtl !important;
+}
+
+.recharts-cartesian-axis-tick-labels{
+    font-feature-settings: "ss01" !important;
+	font-family: "Kook", system-ui, sans-serif !important;
+}
