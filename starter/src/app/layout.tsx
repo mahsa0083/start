@@ -20,12 +20,11 @@ export default async function RootLayout({
     children: ReactNode
 }>) {
     const session = await auth()
-
     const locale = await getLocale()
-
     const navigationTree = await getNavigation()
-
     const theme = await getTheme()
+
+    const userRole = (session?.user as any)?.authority?.[0] || 'MEMBER'
 
     return (
         <AuthProvider session={session}>
@@ -33,6 +32,8 @@ export default async function RootLayout({
                 className={theme.mode === 'dark' ? 'dark' : 'light'}
                 lang={locale}
                 dir={theme.direction}
+                data-role={userRole}
+                data-theme-schema={theme.themeSchema || 'default'} // 👈 اضافه کردن شِمای تم مستقیم روی HTML
                 suppressHydrationWarning
             >
                 <body suppressHydrationWarning>

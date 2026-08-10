@@ -30,6 +30,32 @@ const { MenuGroup } = Menu
 
 const MAX_CASCADE_LEVEL = 2
 
+/** ⚡ تابع فیلتر کردن منوها بر اساس نقش کاربر */
+const filterNavigationByAuthority = (
+    navTree: NavigationTree[],
+    userAuthority: string[] = [],
+): NavigationTree[] => {
+    return navTree
+        .filter((nav) => {
+            // ۱. اگر آیتم هیچ authority مشخصی نداشت، همه اجازه دیدن دارند
+            if (!nav.authority || nav.authority.length === 0) {
+                return true
+            }
+            // ۲. بررسی وجود نقش کاربر در لیست authority منو
+            return nav.authority.some((role) => userAuthority.includes(role))
+        })
+        .map((nav) => {
+            // ۳. اگر آیتم دارای زیرمنو (subMenu) بود، زیرمنوها را هم فیلتر کن
+            if (nav.subMenu && nav.subMenu.length > 0) {
+                return {
+                    ...nav,
+                    subMenu: filterNavigationByAuthority(nav.subMenu, userAuthority),
+                }
+            }
+                return nav
+        })
+}
+
 const VerticalMenuContent = (props: VerticalMenuContentProps) => {
     const {
         collapsed,
@@ -52,7 +78,13 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
 
     const [defaulExpandKey, setDefaulExpandKey] = useState<string[]>([])
 
-    const { activedRoute } = useMenuActive(navigationTree, routeKey)
+    // 🚀 ابتدا درخت منوها بر اساس نقش کاربر فیلتر می‌شود
+    const filteredNavTree = filterNavigationByAuthority(
+        navigationTree,
+        userAuthority,
+    )
+
+    const { activedRoute } = useMenuActive(filteredNavTree, routeKey)
 
     useEffect(() => {
         if (activedRoute?.parentKey) {
@@ -152,7 +184,8 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
             }
             variant={menuVariant}
         >
-            {renderNavigation(navigationTree, 0)}
+            {/* رندر کردن درخت فیلترشده */}
+            {renderNavigation(filteredNavTree, 0)}
         </Menu>
     )
 }

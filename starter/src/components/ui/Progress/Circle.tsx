@@ -79,8 +79,8 @@ const Circle = (props: CircleProps) => {
 
     const { pathString, trailPathStyle, strokePathStyle } = getPathStyles()
 
-    const progressStrokeClass = `progress-circle-stroke ${strokeColor}`
-
+    //const progressStrokeClass = `progress-circle-stroke ${strokeColor}`
+    const progressStrokeClass = `progress-circle-stroke ${strokeColor?.startsWith('#') ? '' : strokeColor}`
     return (
         <div className="progress-circle" style={{ width: width }}>
             <span className="progress-circle-info">{children}</span>
@@ -97,6 +97,17 @@ const Circle = (props: CircleProps) => {
                     strokeLinecap={strokeLinecap}
                     strokeWidth={percent === 0 ? 0 : strokeWidth}
                     fillOpacity="0"
+                    style={strokePathStyle}
+                    className={progressStrokeClass}
+                />
+                <path
+                    d={pathString}
+                    strokeLinecap={strokeLinecap}
+                    strokeWidth={percent === 0 ? 0 : strokeWidth}
+                    fillOpacity="0"
+                    stroke={
+                        strokeColor?.startsWith('#') ? strokeColor : undefined
+                    } // <-- اضافه شد
                     style={strokePathStyle}
                     className={progressStrokeClass}
                 />

@@ -53,6 +53,7 @@ const SideNav = ({
 
     const currentRouteKey = route?.key || ''
     const { session } = useCurrentSession()
+    console.log('Current User Authority:', session?.user?.authority)
 
     return (
         <div

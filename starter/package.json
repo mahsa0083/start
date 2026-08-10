@@ -43,10 +43,12 @@
     "re-resizable": "^6.11.2",
     "react": "19.2.3",
     "react-csv": "^2.2.2",
+    "react-date-object": "^2.1.9",
     "react-dom": "19.2.3",
     "react-hook-form": "^7.71.1",
     "react-icons": "^5.5.0",
     "react-markdown": "^10.1.0",
+    "react-multi-date-picker": "^4.5.2",
     "react-number-format": "^5.4.4",
     "react-scroll": "^1.9.3",
     "react-syntax-highlighter": "^16.1.0",
@@ -56,7 +58,7 @@
     "tailwind-merge": "^3.4.0",
     "tiptap-extension-resize-image": "^1.3.2",
     "zod": "^4.3.6",
-    "zustand": "^5.0.10"
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",

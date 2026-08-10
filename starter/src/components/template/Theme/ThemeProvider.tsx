@@ -4,9 +4,7 @@ import { useState } from 'react'
 import ThemeContext from './ThemeContext'
 import ConfigProvider from '@/components/ui/ConfigProvider'
 import appConfig from '@/configs/app.config'
-import applyTheme from '@/utils/applyThemeSchema'
-import { setTheme as setThemeCookies } from '@/server/actions/theme'
-import presetThemeSchemaConfig from '@/configs/preset-theme-schema.config'
+import { setTheme as setThemeCookies } from '@/server/actions/theme' // 👈 اضافه کردن ایمپورت اکشن کوکی
 import type { Theme } from '@/@types/theme'
 import type { CommonProps } from '@/@types/common'
 
@@ -34,6 +32,7 @@ const ThemeProvider = ({ children, theme, locale }: ThemeProviderProps) => {
 
     const mode = (() => {
         if (theme.mode !== 'system') return theme.mode
+        if (typeof window === 'undefined') return 'light'
         return window.matchMedia('(prefers-color-scheme: dark)').matches
             ? 'dark'
             : 'light'
@@ -55,16 +54,6 @@ const ThemeProvider = ({ children, theme, locale }: ThemeProviderProps) => {
             >
                 {children}
             </ConfigProvider>
-            <script
-                suppressHydrationWarning
-                dangerouslySetInnerHTML={{
-                    __html: `(${applyTheme.toString()})(${JSON.stringify([
-                        theme.themeSchema || 'default',
-                        theme.mode,
-                        presetThemeSchemaConfig,
-                    ]).slice(1, -1)})`,
-                }}
-            />
         </ThemeContext.Provider>
     )
 }

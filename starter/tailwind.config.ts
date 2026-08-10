@@ -1,13 +1,13 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss'
 
 const config: Config = {
     content: [
-        "./src/assets/svg/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/constants/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/utils/**/*.{js,ts,jsx,tsx,mdx}",
-        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+        './src/assets/svg/**/*.{js,ts,jsx,tsx,mdx}',
+        './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+        './src/constants/**/*.{js,ts,jsx,tsx,mdx}',
+        './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+        './src/utils/**/*.{js,ts,jsx,tsx,mdx}',
+        './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     ],
     darkMode: 'class',
     theme: {
@@ -58,19 +58,27 @@ const config: Config = {
         },
         extend: {
             colors: {
-                'primary': 'var(--primary)',
+                theme: {
+                    primary: 'var(--primary)',
+                    hover: 'var(--primary-hover)',
+                    accent: 'var(--accent)',
+                    sidebar: 'var(--bg-sidebar)',
+                    sidebarActive: 'var(--bg-sidebar-active)',
+                    sidebarText: 'var(--text-sidebar)',
+                },
+                primary: 'var(--primary)',
                 'primary-deep': 'var(--primary-deep)',
                 'primary-mild': 'var(--primary-mild)',
                 'primary-subtle': 'var(--primary-subtle)',
-                'error': 'var(--error)',
+                error: 'var(--error)',
                 'error-subtle': 'var(--error-subtle)',
-                'success': 'var(--success)',
+                success: 'var(--success)',
                 'success-subtle': 'var(--success-subtle)',
-                'info': 'var(--info)',
+                info: 'var(--info)',
                 'info-subtle': 'var(--info-subtle)',
-                'warning': 'var(--warning)',
+                warning: 'var(--warning)',
                 'warning-subtle': 'var(--warning-subtle)',
-                'muted': 'var(--muted)',
+                muted: 'var(--muted)',
                 'gray-50': 'var(--gray-50)',
                 'gray-100': 'var(--gray-100)',
                 'gray-200': 'var(--gray-200)',
@@ -103,5 +111,5 @@ const config: Config = {
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         require('@tailwindcss/typography'),
     ],
-};
-export default config;
+}
+export default config

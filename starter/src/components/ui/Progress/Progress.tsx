@@ -85,7 +85,7 @@ const Progress = (props: ProgressProps) => {
                     gapDegree={gapDegree}
                     gapPosition={gapPosition as GapPosition}
                     percent={percent}
-                    strokeColor={strokeColor}
+                    strokeColor={strokeColor} // ✅ اصلاح شد (به جای string متغیر strokeColor قرار گرفت)
                     strokeLinecap={strokeLinecap}
                     strokeWidth={strokeWidth}
                     width={width}
@@ -103,7 +103,7 @@ const Progress = (props: ProgressProps) => {
         <div ref={ref} className={progressClass}>
             {renderProgress()}
         </div>
-    )
+    );
 }
 
 export default Progress

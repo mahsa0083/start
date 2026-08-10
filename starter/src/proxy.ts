@@ -1,10 +1,9 @@
 import NextAuth from 'next-auth'
-
 import authConfig from '@/configs/auth.config'
 import {
     authRoutes as _authRoutes,
     publicRoutes as _publicRoutes,
-    // protectedRoutes
+    protectedRoutes,
 } from '@/configs/routes.config'
 import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import appConfig from '@/configs/app.config'
@@ -16,29 +15,35 @@ const authRoutes = Object.entries(_authRoutes).map(([key]) => key)
 
 const apiAuthPrefix = `${appConfig.apiPrefix}/auth`
 
+function getDashboardUrl(userRoles: string[], nextUrl: URL) {
+    if (userRoles.includes('ADMIN')) {
+        return new URL('/admin', nextUrl)
+    }
+    if (userRoles.includes('TRAINER')) {
+        return new URL('/trainer', nextUrl)
+    }
+    return new URL('/member', nextUrl)
+}
+
 export default auth((req) => {
     const { nextUrl } = req
     const isSignedIn = !!req.auth
+    const userRoles = (req.auth?.user as any)?.authority || []
 
     const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix)
     const isPublicRoute = publicRoutes.includes(nextUrl.pathname)
     const isAuthRoute = authRoutes.includes(nextUrl.pathname)
 
-    /** Skip auth middleware for api routes */
     if (isApiAuthRoute) return
 
-    if (isAuthRoute) {
-        if (isSignedIn) {
-            /** Redirect to authenticated entry path if signed in & path is auth route */
-            return Response.redirect(
-                new URL(appConfig.authenticatedEntryPath, nextUrl),
-            )
-        }
-        return
+    // ۱. اگر کاربر وارد شده باشد و به / یا صفحات ورود (مثل /sign-in) بیاید
+    if (isSignedIn && (nextUrl.pathname === '/' || isAuthRoute)) {
+        return Response.redirect(getDashboardUrl(userRoles, nextUrl))
     }
 
-    /** Redirect to authenticated entry path if signed in & path is public route */
-    if (!isSignedIn && !isPublicRoute) {
+    // 🔴 اصلاح مهم اینجاست:
+    // ۲. اگر کاربر مهمان است و صفحه نه Public است و نه AuthRoute، به لاگین برود
+    if (!isSignedIn && !isPublicRoute && !isAuthRoute) {
         let callbackUrl = nextUrl.pathname
         if (nextUrl.search) {
             callbackUrl += nextUrl.search
@@ -46,23 +51,24 @@ export default auth((req) => {
 
         return Response.redirect(
             new URL(
-                `${appConfig.unAuthenticatedEntryPath}?${REDIRECT_URL_KEY}=${callbackUrl}`,
+                `${appConfig.unAuthenticatedEntryPath}?${REDIRECT_URL_KEY}=${encodeURIComponent(callbackUrl)}`,
                 nextUrl,
             ),
         )
     }
 
-    /** Uncomment this and `import { protectedRoutes } from '@/configs/routes.config'` if you want to enable role based access */
-    // if (isSignedIn && nextUrl.pathname !== '/access-denied' && !nextUrl.pathname.startsWith(appConfig.apiPrefix)) {
-    //     const routeMeta = protectedRoutes[nextUrl.pathname]
-    //     const existingRoute = routeMeta
-    //     const includedRole = routeMeta?.authority.some((role) => req.auth?.user?.authority.includes(role))
-    //     if (existingRoute && !includedRole) {
-    //         return Response.redirect(
-    //             new URL('/access-denied', nextUrl),
-    //         )
-    //     }
-    // }
+    // ۳. بررسی دسترسی نقش‌ها برای صفحات محافظت‌شده
+    if (isSignedIn && nextUrl.pathname !== '/access-denied' && !nextUrl.pathname.startsWith(appConfig.apiPrefix)) {
+        const routeMeta = (protectedRoutes as Record<string, any>)[nextUrl.pathname]
+        
+        if (routeMeta && routeMeta.authority && routeMeta.authority.length > 0) {
+            const hasAccess = routeMeta.authority.some((role: string) => userRoles.includes(role))
+            
+            if (!hasAccess) {
+                return Response.redirect(new URL('/access-denied', nextUrl))
+            }
+        }
+    }
 })
 
 export const config = {

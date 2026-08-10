@@ -4,7 +4,7 @@ import { useMemo, lazy } from 'react'
 import type { CommonProps } from '@/@types/common'
 import type { LazyExoticComponent, JSX } from 'react'
 
-type LayoutType = 'simple' | 'centred' | 'side'
+type LayoutType =  'centred' 
 
 type Layouts = Record<
     LayoutType,
@@ -14,9 +14,8 @@ type Layouts = Record<
 const currentLayoutType: LayoutType = 'centred'
 
 const layouts: Layouts = {
-    simple: lazy(() => import('./Simple')),
+    
     centred: lazy(() => import('./Centred')),
-    side: lazy(() => import('./Side')),
 }
 
 const AuthLayout = ({ children }: CommonProps) => {
