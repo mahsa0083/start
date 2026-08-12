@@ -144,7 +144,7 @@ const PageContainer = (props: PageContainerProps) => {
                 })
             ) : (
                 <div className={classNames(defaultClass)}>
-                    <main className="h-full">
+                    <main className="h-full h-full bg-[#F1FAEE] dark:bg-slate-900 m-1 rounded-xl">
                         <div
                             className={classNames(
                                 pageContainerDefaultClass,
